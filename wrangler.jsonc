@@ -1,0 +1,18 @@
+// Cloudflare Worker that serves Joel's site (site/), the same way the Optix directories are served.
+// Workers Builds, connected to dboxx1/joel-ships (root directory /), no build command:
+//   production branch: holding   (a "coming soon" page until the site goes live)
+//   deploy command:    npx wrangler deploy
+//   Preview Builds on: the main branch is the "main" Preview, with its own stable workers.dev URL
+// To go live: delete site/_headers (it keeps search engines out), switch the production branch to main,
+// and add the custom domain under the Worker's Domains tab.
+{
+  "name": "joel-ships",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "directory": "./site",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  }
+}
