@@ -274,7 +274,8 @@ a.gcard:hover .go{transform:translateX(4px)}
 @media (min-width:980px){.gcards.n5{grid-template-columns:repeat(6,minmax(0,1fr))}.gcards.n5 > *{grid-column:span 2}.gcards.n5 > :nth-child(-n+2){grid-column:span 3}}
 /* cards in a row share a height: the line and footer sit on the bottom edge */
 .gcard .names{margin-bottom:var(--s-sm)}
-.gcard .lum{margin-top:auto}
+.pcard .lum{margin-top:auto}
+.pcard:not(.gcard) .desc{margin-bottom:var(--s-sm)}
 a.gcard:hover .names li{color:var(--ink)}
 .gcard .pfoot .open{color:var(--ink);transition:transform .25s var(--ease)}
 a.gcard:hover .pfoot .open{transform:translateX(3px)}
@@ -1797,11 +1798,11 @@ a.gcard:hover .pfoot .open{transform:translateX(3px)}
   function spark(vals, i, w){
     w = w || 300;
     const H = 72, top = 12, bot = 64, x0 = 10, x1 = w - 10, glow = w > 300 ? 'url(#lumglow-w)' : 'url(#lumglow)';
-    if (!vals || vals.length < 2) return '<svg class="lum" viewBox="0 0 ' + w + ' 24" aria-hidden="true"><line class="base" x1="' + x0 + '" y1="12" x2="' + x1 + '" y2="12"/></svg>';
+    if (!vals || vals.length < 2) return '<svg class="lum" viewBox="0 0 ' + w + ' ' + H + '" aria-hidden="true"><line class="base" x1="' + x0 + '" y1="' + bot + '" x2="' + x1 + '" y2="' + bot + '"/></svg>';
     if (vals.every(v => !v)){
-      // nothing to plot yet: a short flat line that still glows
-      const fl = 'M' + x0 + ' 12 L' + x1 + ' 12';
-      return '<svg class="lum flat" viewBox="0 0 ' + w + ' 24" style="--run:' + (x0 - x1) + 'px" aria-hidden="true"><path class="line" d="' + fl + '" pathLength="100" filter="' + glow + '"/><path class="comet" d="' + fl + '" pathLength="100" filter="' + glow + '" style="--cd:' + (i * .35).toFixed(2) + 's"/><circle class="ring" cx="' + x1 + '" cy="12" r="2.5"/><circle class="dot" cx="' + x1 + '" cy="12" r="2.5"/></svg>';
+      // nothing to plot yet: a flat line along the bottom of the same box a curve uses, so every card's line starts in the same place
+      const fl = 'M' + x0 + ' ' + bot + ' L' + x1 + ' ' + bot;
+      return '<svg class="lum flat" viewBox="0 0 ' + w + ' ' + H + '" style="--run:' + (x0 - x1) + 'px" aria-hidden="true"><path class="line" d="' + fl + '" pathLength="100" filter="' + glow + '"/><path class="comet" d="' + fl + '" pathLength="100" filter="' + glow + '" style="--cd:' + (i * .35).toFixed(2) + 's"/><circle class="ring" cx="' + x1 + '" cy="' + bot + '" r="2.5"/><circle class="dot" cx="' + x1 + '" cy="' + bot + '" r="2.5"/></svg>';
     }
     const n = vals.length, max = Math.max(1, ...vals);
     const pts = vals.map((v, k) => [x0 + k * (x1 - x0) / (n - 1), bot - (v / max) * (bot - top)]);
