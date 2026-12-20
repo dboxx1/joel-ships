@@ -10,6 +10,7 @@
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "preview_urls": true,
+  "previews": {},
   "assets": {
     "directory": "./site",
     "html_handling": "auto-trailing-slash",
