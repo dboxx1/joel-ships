@@ -1900,7 +1900,10 @@ a.gcard:hover .pfoot .open{transform:translateX(3px)}
     const to = D.visits && new Date(D.visits.to + 'T12:00:00Z');
     $('projects-meta').textContent = products + ' projects' + (to ? ' · visits to ' + to.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : '');
     fitLines();
-    if ('ResizeObserver' in window) new ResizeObserver(fitLines).observe($('sites-body')); else window.addEventListener('resize', fitLines);
+    if (!renderProjects.watching){
+      renderProjects.watching = true;
+      if ('ResizeObserver' in window) new ResizeObserver(fitLines).observe($('sites-body')); else window.addEventListener('resize', fitLines);
+    }
   }
   // a group's own page: every project in it, in place of the home sections
   function renderPage(g){
@@ -2247,6 +2250,26 @@ a.gcard:hover .pfoot .open{transform:translateX(3px)}
     wrap.addEventListener('wheel', (e) => { e.preventDefault(); intro = null; zoom = clampZoom(zoom * Math.exp(-e.deltaY * .0015)); resumeAt = performance.now() + 1800; kick(); }, { passive: false });
     $('gz-in').addEventListener('click', () => { intro = null; zoom = clampZoom(zoom * 1.4); kick(); });
     $('gz-out').addEventListener('click', () => { intro = null; zoom = clampZoom(zoom / 1.4); kick(); });
+  })();
+
+  // fresh visits: the Worker answers /api/visits from Cloudflare Web Analytics (refreshed every few hours).
+  // The copy carried in the page shows first, and stays if the endpoint is missing or fails.
+  (async () => {
+    if (!/^https?:$/.test(location.protocol)) return;
+    try {
+      const r = await fetch('/api/visits', { headers: { accept: 'application/json' } });
+      if (!r.ok) return;
+      const v = await r.json();
+      if (!v || !v.series || !v.to) return;
+      ALL.forEach((p) => {
+        if (p.retired || !p.domain || !Array.isArray(v.series[p.domain])) return;
+        p.visits = v.series[p.domain];
+        p.visitsPrev = (v.prev && v.prev[p.domain]) || 0;
+      });
+      Object.assign(D.visits, { from: v.from, to: v.to, prevFrom: v.prevFrom, prevTo: v.prevTo });
+      renderProjects();
+      if (onPage){ const g = GROUPS.find((x) => x.id === onPage); if (g) renderPage(g); }
+    } catch (e) {}
   })();
 
   if (location.hash.length > 2) route();
