@@ -108,7 +108,7 @@ button{font:inherit;color:inherit}
 
 /* hero */
 .hero{isolation:isolate;display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--s)}
-.hexbg{display:none;position:absolute;inset:0;z-index:-2;pointer-events:none;overflow:hidden;opacity:.9;-webkit-mask-image:radial-gradient(ellipse 58% 54% at 50% 58%,rgba(0,0,0,.06) 30%,rgba(0,0,0,.5) 66%,#000 100%);mask-image:radial-gradient(ellipse 58% 54% at 50% 58%,rgba(0,0,0,.06) 30%,rgba(0,0,0,.5) 66%,#000 100%)}
+.hexbg{display:none;position:absolute;inset:0;z-index:-2;pointer-events:none;overflow:hidden;opacity:.7;-webkit-mask-image:radial-gradient(ellipse 58% 54% at 50% 58%,rgba(0,0,0,.06) 30%,rgba(0,0,0,.5) 66%,#000 100%);mask-image:radial-gradient(ellipse 58% 54% at 50% 58%,rgba(0,0,0,.06) 30%,rgba(0,0,0,.5) 66%,#000 100%)}
 /* two halves of one picture: the orange edge on the left, the green edge on the right, whatever the screen's shape; the seam sits in the dark middle */
 .hexbg::before,.hexbg::after{content:"";position:absolute;top:0;bottom:0;width:62%;background:url(hex.webp) no-repeat;background-size:auto 100%;animation:fade 1.6s var(--ease) backwards}
 .hexbg::before{left:0;background-position:left center;-webkit-mask-image:linear-gradient(90deg,#000 62%,transparent);mask-image:linear-gradient(90deg,#000 62%,transparent)}
