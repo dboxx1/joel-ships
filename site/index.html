@@ -118,6 +118,9 @@ button{font:inherit;color:inherit}
 .hero > :not(.hexbg){animation:rise .8s var(--ease) backwards;animation-delay:calc(var(--o,0) * 90ms + 60ms)}
 .hero h1{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(36px,9vw,120px);line-height:.98;letter-spacing:-.065em;display:flex;flex-direction:column;align-items:center}
 .l1{padding-bottom:.16em;margin-bottom:-.1em}
+/* dark theme: the first line of the headline is white, so the gradient word under it is the only colour */
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hero .l1{background:linear-gradient(180deg,#FFFFFF 0%,#E4E4E4 100%);-webkit-background-clip:text;background-clip:text}}
+:root[data-theme="dark"] .hero .l1{background:linear-gradient(180deg,#FFFFFF 0%,#E4E4E4 100%);-webkit-background-clip:text;background-clip:text}
 .rot-line{display:block;white-space:nowrap;min-height:1em}
 .rot-word{display:inline-block}
 .rot-word:not(.split),.rot-word .ch{background:linear-gradient(90deg,color-mix(in srgb,var(--n1) 35%,var(--n2)) 0%,var(--n2) 30%,var(--n3) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding-bottom:.14em;margin-bottom:-.14em}
