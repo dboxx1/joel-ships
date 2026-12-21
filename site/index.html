@@ -71,7 +71,7 @@ button{font:inherit;color:inherit}
 .burger:hover,.burger[aria-expanded="true"]{background:var(--glow)}
 .burger:focus-visible{outline-offset:-3px}
 .burger::after{content:"";position:absolute;left:-5px;bottom:-5px;width:9px;height:9px;pointer-events:none;background:linear-gradient(135deg,var(--n2),var(--n3)) 4px 0/1px 5px no-repeat,linear-gradient(135deg,var(--n2),var(--n3)) 0 4px/9px 1px no-repeat;filter:drop-shadow(0 0 2px color-mix(in srgb,var(--n2) 55%,transparent))}
-.burger i{position:absolute;left:50%;width:16px;height:1.5px;margin-left:-8px;border-radius:2px;background:var(--ink);transition:transform .4s var(--ease),top .4s var(--ease)}
+.burger i{position:absolute;left:50%;width:16px;height:1.5px;margin-left:-8px;border-radius:2px;background:linear-gradient(90deg,var(--n1),var(--n2) 50%,var(--n3));box-shadow:0 0 5px -1px color-mix(in srgb,var(--n2) 70%,transparent);transition:transform .4s var(--ease),top .4s var(--ease)}
 .burger i:nth-child(1){top:calc(50% - 3.75px)}
 .burger i:nth-child(2){top:calc(50% + 2.25px)}
 .burger[aria-expanded="true"] i:nth-child(1){top:calc(50% - .75px);transform:rotate(45deg)}
@@ -88,7 +88,7 @@ button{font:inherit;color:inherit}
 .marr{font-size:16px;opacity:0;transform:translateX(-8px);transition:opacity .25s,transform .4s var(--ease)}
 .mitem:hover .marr,.mitem:focus-visible .marr{opacity:1;transform:none}
 .menu.open .mitem{animation:rise .6s var(--ease) backwards;animation-delay:calc(var(--i) * 70ms + 40ms)}
-.progress{position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--ink);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+.progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--n1),var(--n2) 50%,var(--n3));box-shadow:0 0 8px -1px color-mix(in srgb,var(--n2) 60%,transparent);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
 @supports (animation-timeline: scroll()){.progress{animation:prog linear both;animation-timeline:scroll(root)}}
 @keyframes prog{to{transform:scaleX(1)}}
 
@@ -252,7 +252,8 @@ a.pcard:hover .go{transform:translate(3px,-3px);color:var(--ink)}
 .lum{display:block;width:calc(100% + var(--s) * 2);max-width:none;height:auto;margin:var(--s-sm) calc(var(--s) * -1) 0;overflow:visible}
 .lum .line,.lum .comet{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .lum .line{stroke:var(--lum);stroke-width:1.5;stroke-dasharray:100 100;transition:stroke-width .3s}
-.lum .comet{stroke:var(--lum-hi);stroke-width:2.6;stroke-dasharray:7 101;stroke-dashoffset:7;animation:comet 4.2s cubic-bezier(.45,0,.55,1) infinite;animation-delay:var(--cd,0s)}
+/* the light that runs along a line is the hero button's: a warm yellow-white, glowing in the line's own filter */
+.lum .comet{stroke:color-mix(in srgb,var(--n2) 55%,#fff);stroke-width:2.6;stroke-dasharray:7 101;stroke-dashoffset:7;animation:comet 4.2s cubic-bezier(.45,0,.55,1) infinite;animation-delay:var(--cd,0s)}
 @keyframes comet{0%{stroke-dashoffset:7}60%,100%{stroke-dashoffset:-101}}
 .lum .dot{fill:var(--n3);transform-box:fill-box;transform-origin:center}
 /* the end dot rides the head of the line as it draws in, then starts pulsing */
@@ -580,7 +581,6 @@ a.gcard:hover .pfoot .open{transform:translateX(3px)}
         0,
         0,
         0,
-        0,
         30,
         0,
         30,
@@ -605,7 +605,8 @@ a.gcard:hover .pfoot .open{transform:translateX(3px)}
         0,
         10,
         10,
-        20
+        20,
+        0
        ],
        "visitsPrev": 0,
        "tracked": "2026-11-25"
@@ -638,11 +639,11 @@ a.gcard:hover .pfoot .open{transform:translateX(3px)}
         0,
         0,
         0,
-        0,
         30,
         0,
         0,
         10,
+        0,
         0,
         0
        ],
@@ -732,7 +733,7 @@ a.gcard:hover .pfoot .open{transform:translateX(3px)}
         0,
         0,
         0,
-        0
+        40
        ],
        "visitsPrev": 0,
        "tracked": "2026-12-14"
@@ -771,7 +772,7 @@ a.gcard:hover .pfoot .open{transform:translateX(3px)}
         0,
         0,
         0,
-        0
+        10
        ],
        "visitsPrev": 0,
        "tracked": "2026-12-14"
@@ -806,11 +807,11 @@ a.gcard:hover .pfoot .open{transform:translateX(3px)}
         0,
         0,
         0,
-        0,
         20,
         10,
         0,
-        10
+        10,
+        0
        ],
        "visitsPrev": 0,
        "tracked": "2026-12-14"
@@ -927,7 +928,7 @@ a.gcard:hover .pfoot .open{transform:translateX(3px)}
         0,
         0,
         0,
-        0
+        10
        ],
        "visitsPrev": 0,
        "tracked": "2026-12-14"
@@ -964,8 +965,8 @@ a.gcard:hover .pfoot .open{transform:translateX(3px)}
         0,
         0,
         0,
-        0,
         10,
+        0,
         0
        ],
        "visitsPrev": 0,
@@ -1000,11 +1001,11 @@ a.gcard:hover .pfoot .open{transform:translateX(3px)}
         0,
         0,
         0,
-        0,
         10,
         0,
         0,
         10,
+        0,
         0
        ],
        "visitsPrev": 0,
@@ -1126,7 +1127,6 @@ a.gcard:hover .pfoot .open{transform:translateX(3px)}
         0,
         0,
         0,
-        0,
         10,
         20,
         70,
@@ -1134,6 +1134,7 @@ a.gcard:hover .pfoot .open{transform:translateX(3px)}
         0,
         10,
         40,
+        0,
         0
        ],
        "visitsPrev": 0,
@@ -1164,7 +1165,6 @@ a.gcard:hover .pfoot .open{transform:translateX(3px)}
         0,
         0,
         0,
-        0,
         50,
         20,
         10,
@@ -1173,7 +1173,8 @@ a.gcard:hover .pfoot .open{transform:translateX(3px)}
         90,
         50,
         0,
-        30
+        30,
+        0
        ],
        "visitsPrev": 0,
        "tracked": "2026-12-11"
@@ -1214,10 +1215,10 @@ a.gcard:hover .pfoot .open{transform:translateX(3px)}
         0,
         0,
         0,
-        0,
         20,
         0,
-        0
+        0,
+        10
        ],
        "visitsPrev": 0,
        "tracked": "2026-12-17"
@@ -1256,7 +1257,7 @@ a.gcard:hover .pfoot .open{transform:translateX(3px)}
         0,
         0,
         0,
-        0
+        10
        ],
        "visitsPrev": 0,
        "tracked": "2026-12-17"
@@ -1292,10 +1293,10 @@ a.gcard:hover .pfoot .open{transform:translateX(3px)}
         0,
         0,
         0,
-        0,
         10,
         0,
-        0
+        0,
+        10
        ],
        "visitsPrev": 0,
        "tracked": "2026-12-17"
@@ -1332,8 +1333,8 @@ a.gcard:hover .pfoot .open{transform:translateX(3px)}
         0,
         0,
         0,
-        0,
         10,
+        0,
         0
        ],
        "visitsPrev": 0,
@@ -1371,8 +1372,8 @@ a.gcard:hover .pfoot .open{transform:translateX(3px)}
         0,
         0,
         0,
-        0,
         10,
+        0,
         0
        ],
        "visitsPrev": 0,
@@ -1409,7 +1410,7 @@ a.gcard:hover .pfoot .open{transform:translateX(3px)}
         0,
         0,
         0,
-        0,
+        10,
         10,
         10,
         10
@@ -1488,9 +1489,9 @@ a.gcard:hover .pfoot .open{transform:translateX(3px)}
         0,
         0,
         0,
-        0,
         20,
-        10
+        10,
+        0
        ],
        "visitsPrev": 0,
        "tracked": "2026-12-17"
@@ -1527,9 +1528,9 @@ a.gcard:hover .pfoot .open{transform:translateX(3px)}
         0,
         0,
         0,
-        0,
         10,
-        0
+        0,
+        10
        ],
        "visitsPrev": 0,
        "tracked": "2026-12-17"
@@ -1565,9 +1566,9 @@ a.gcard:hover .pfoot .open{transform:translateX(3px)}
         0,
         0,
         0,
+        10,
+        10,
         0,
-        10,
-        10,
         0
        ],
        "visitsPrev": 0,
@@ -1604,9 +1605,9 @@ a.gcard:hover .pfoot .open{transform:translateX(3px)}
         0,
         0,
         0,
-        0,
         10,
         50,
+        0,
         0
        ],
        "visitsPrev": 0,
@@ -1683,11 +1684,11 @@ a.gcard:hover .pfoot .open{transform:translateX(3px)}
   }
  ],
  "visits": {
-  "from": "2026-11-20",
-  "to": "2026-12-19",
+  "from": "2026-11-21",
+  "to": "2026-12-20",
   "source": "Cloudflare Web Analytics",
-  "prevFrom": "2026-10-21",
-  "prevTo": "2026-11-19"
+  "prevFrom": "2026-10-22",
+  "prevTo": "2026-11-20"
  }
 }
 </script>
