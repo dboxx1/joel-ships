@@ -1711,6 +1711,9 @@ a.gcard:hover .pfoot .open{transform:translateX(3px)}
   const GROUPS = D.groups;
   const itemsOf = (g) => g.sections.flatMap(x => x.items);
   const counted = (g) => itemsOf(g).filter(p => !p.internal);
+  // most visited first (downloads for games); a stable sort, so equal ones keep their written order, and retired ones go last
+  const total = (p) => { const v = p.metric === 'Downloads' ? p.downloads : p.visits; return Array.isArray(v) ? v.reduce((t, x) => t + x, 0) : 0; };
+  const ranked = (list) => list.slice().sort((a, b) => (!!a.retired - !!b.retired) || total(b) - total(a));
   const ALL = GROUPS.flatMap(itemsOf);
   const products = ALL.filter(p => !p.retired && !p.internal).length;
   const live = ALL.filter(p => p.domain && !p.retired).length;
@@ -1855,7 +1858,7 @@ a.gcard:hover .pfoot .open{transform:translateX(3px)}
   }
   // home: one card per group, naming what is inside; the card opens the group's page
   function gcard(g, i){
-    const items = counted(g), shown = items.slice(0, 4), more = items.length - shown.length;
+    const items = counted(g), shown = ranked(items).slice(0, 4), more = items.length - shown.length;
     const names = shown.map(p => '<li>' + esc(p.name) + '</li>').join('') + (more > 0 ? '<li class="more">+' + more + '</li>' : '');
     return '<a class="pcard gcard" href="#' + g.id + '" data-group="' + g.id + '" data-reveal="rise" style="--d:' + (Math.min(i, 8) * 60) + 'ms">' +
       '<div class="pcard-top"><h3>' + esc(g.name) + '</h3><span class="go" aria-hidden="true">→</span></div>' +
@@ -1898,7 +1901,7 @@ a.gcard:hover .pfoot .open{transform:translateX(3px)}
     let n = 0;
     const secs = g.sections.map(x =>
       '<div class="group">' + (g.sections.length > 1 && x.label ? '<span class="label" data-reveal="rise">' + esc(x.label) + ' · ' + x.items.length + '</span>' : '') +
-      '<div class="cards">' + x.items.map(p => pcard(p, n++)).join('') + '</div></div>').join('');
+      '<div class="cards">' + ranked(x.items).map(p => pcard(p, n++)).join('') + '</div></div>').join('');
     const link = (h, t) => '<a href="#' + h.id + '">' + t + '</a>';
     $('pg').innerHTML =
       '<button class="btn pg-back" type="button" data-back><span class="arr" aria-hidden="true">←</span> All projects</button>' +
