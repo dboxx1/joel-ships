@@ -11,6 +11,8 @@
   "workers_dev": true,
   "preview_urls": true,
   "previews": {},
+  // keep variables added in the dashboard: without this every deploy deletes them (it wiped CF_API_TOKEN on 22 Dec 2026)
+  "keep_vars": true,
   // the script answers /api/visits (fresh Web Analytics numbers for the cards); everything else is a static file
   "main": "src/worker.js",
   "assets": {
